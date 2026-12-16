@@ -172,3 +172,4 @@ h3{font-size:1.1rem}
 .brand{white-space:nowrap}
 .btn--sm{white-space:nowrap}
 .demo{padding-top:54px}
+ .bar{grid-template-columns:30px 150px 1fr 34px} @media (max-width:760px){.bar{grid-template-columns:30px 128px 1fr 30px;font-size:.84rem}}
