@@ -360,6 +360,8 @@ const GEO = {
   lekeplass:["leisure.playground"], badeland:["entertainment.water_park"], fornoyelse:["entertainment.theme_park"], kirke:["religion.place_of_worship"],
   forening:["activity","grendehus"], frivillig:["service.social_facility"]
 };
+/* Steder som er registrert som skole, men ikke er grunnskole eller videregående */
+const NOT_SCHOOL=/sonans|privatist|bjørknes|nki|kjøreskole|trafikkskole|danseskole|musikkskole|kulturskole|språkskole|folkeuniversitet|studieforbund|kurssenter|treningsskole|akademi|academy|tutor/i;
 const GEOAPIFY_KEY = "9c7905b7b9c34d069b1905b617c4cb37";
 const geoReady = () => GEOAPIFY_KEY && !GEOAPIFY_KEY.startsWith("LIM_INN");
 let gpStarts=[];
@@ -385,7 +387,7 @@ async function placeDataGeo(p, hobbies){
   const nature = safe(gp("natural.forest,natural.water,natural.coastal,beach,leisure.park,national_park,leisure.park.nature_reserve,natural.heath_moor,natural.protected_area",p,3000,1).then(r=>r.length?Math.max(50,Math.round(r[0].d)):null));
   const nbP = (async()=>{
     const [school,kinder,shop,stop,play,meet] = await Promise.all([
-      gp("education.school",p,2500,3), gp("childcare.kindergarten",p,2000,3), gp("commercial.supermarket,commercial.convenience",p,3000,3),
+      gp("education.school",p,2500,12).then(r=>r.filter(x=>!NOT_SCHOOL.test(x.t.name||"")).slice(0,3)), gp("childcare.kindergarten",p,2000,3), gp("commercial.supermarket",p,3000,3),
       gp("public_transport.bus,public_transport.train,public_transport.tram,railway.train",p,1500,3), gp("leisure.playground",p,1500,5),
       gp("catering.cafe,catering.restaurant,education.library",p,1500,20)
     ]);
@@ -690,13 +692,13 @@ async function natureData(p){
 }
 async function neighData(p){
   const L=`${p.lat},${p.lon}`;
-  const q=`[out:json][timeout:20];(nwr["amenity"~"^(school|kindergarten|cafe|restaurant|community_centre|library|pharmacy|doctors)$"](around:900,${L});nwr["leisure"="playground"](around:900,${L});nwr["shop"~"^(supermarket|convenience)$"](around:1500,${L});nwr["highway"="bus_stop"](around:600,${L});nwr["railway"~"^(station|halt|tram_stop)$"](around:1500,${L}););out center tags 200;`;
+  const q=`[out:json][timeout:20];(nwr["amenity"~"^(school|kindergarten|cafe|restaurant|community_centre|library|pharmacy|doctors)$"](around:900,${L});nwr["leisure"="playground"](around:900,${L});nwr["shop"="supermarket"](around:1500,${L});nwr["highway"="bus_stop"](around:600,${L});nwr["railway"~"^(station|halt|tram_stop)$"](around:1500,${L}););out center tags 200;`;
   const tagged=tagList(await overpass(q),p);
   const near=(test,max)=>tagged.filter(e=>test(e.t)&&e.d<=max).sort((a,b)=>a.d-b.d);
   return {
-    school: near(t=>t.amenity==="school",900),
+    school: near(t=>t.amenity==="school"&&!NOT_SCHOOL.test(t.name||""),900),
     kinder: near(t=>t.amenity==="kindergarten",900),
-    shop:   near(t=>/^(supermarket|convenience)$/.test(t.shop||""),1500),
+    shop:   near(t=>t.shop==="supermarket",1500),
     stop:   near(t=>t.highway==="bus_stop"||/^(station|halt|tram_stop)$/.test(t.railway||""),1500),
     play:   near(t=>t.leisure==="playground",900),
     meet:   near(t=>/^(cafe|restaurant|community_centre|library)$/.test(t.amenity||""),900),
@@ -728,7 +730,7 @@ async function placeData(p, hobbies){
 /* ================= SCORE ================= */
 function interp(x, pts){ if(x<=pts[0][0]) return pts[0][1]; for(let i=1;i<pts.length;i++){ const [x1,y1]=pts[i]; if(x<=x1){ const [x0,y0]=pts[i-1]; return y0+(y1-y0)*(x-x0)/(x1-x0); } } return pts[pts.length-1][1]; }
 const CURVE = {
-  commute:[[10,100],[20,85],[30,65],[45,40],[60,20],[90,0]],
+  commute:[[5,100],[10,95],[20,85],[30,65],[45,40],[60,20],[90,0]],
   friends:[[10,100],[20,82],[30,62],[45,35],[60,15],[90,0]],
   leisure:[[5,100],[10,90],[20,65],[30,40],[45,15],[60,0]],
   nature: [[150,100],[300,92],[600,75],[1000,55],[1500,35],[2000,20]]
