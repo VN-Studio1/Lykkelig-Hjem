@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Method and weights — Lykkelig Hjem">Metode og vekter — Lykkelig Hjem</title>
+<meta name="description" content="Slik regner Lykkelig Hjem ut lykkescoren: faktorer, vekter, kurver, terskler, datakilder og forskningen bak." data-en-content="How Lykkelig Hjem calculates the happiness score: factors, weights, curves, thresholds, data sources and the research behind it.">
+<meta name="theme-color" content="#ff5a3c">
+<meta property="og:image" content="./assets/og.png">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/jakarta-normal-400-800.woff2">
+<link rel="stylesheet" href="./assets/fonts.css">
+<link rel="stylesheet" href="./assets/base.css">
+<link rel="stylesheet" href="./assets/site.css">
+</head>
+<body>
+<a class="skip" href="#hovedinnhold" data-en="Skip to content">Hopp til innhold</a>
+
+<header class="site-head">
+  <div class="wrap wrap--wide site-head__in">
+    <a class="brand" href="./index.html" aria-label="Lykkelig Hjem — forside" data-en-aria-label="Lykkelig Hjem — home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ff5a3c"/><path d="M13 31 32 15l19 16v18a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2z" fill="#fff"/><path d="M32 45s-8.5-5-8.5-10.8A4.8 4.8 0 0 1 32 31.3a4.8 4.8 0 0 1 8.5 2.9C40.5 40 32 45 32 45z" fill="#ffc83d"/></svg>
+      Lykkelig Hjem
+    </a>
+    <nav class="site-nav" aria-label="Hovedmeny" data-en-aria-label="Main menu">
+      <a href="./index.html#slik" data-en="How it works">Slik virker det</a>
+      <a href="./index.html#faktorer" data-en="The factors">Faktorene</a>
+      <a href="./metode.html" aria-current="page" data-en="Method">Metode</a>
+      <a href="./personvern.html" data-en="Privacy">Personvern</a>
+      <span class="lang" role="group" aria-label="Språk / Language">
+        <button type="button" class="lang-btn" data-lang="no" aria-pressed="true">NO</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </span>
+      <a class="btn btn--primary btn--sm" href="./app.html" data-en="Try the app">Prøv appen</a>
+    </nav>
+  </div>
+</header>
+
+<main id="hovedinnhold">
+  <div class="wrap wrap--read page-head">
+    <span class="eyebrow" data-en="Method">Metode</span>
+    <h1 data-en="How the happiness score is calculated">Slik regnes lykkescoren ut</h1>
+    <p class="lede" data-en="Every weight, curve and threshold in the model is listed here, so you can check the calculation and disagree with it. The weights are a simplified estimate based on the research, not a definitive model.">Her står alle vekter, kurver og terskler i modellen, slik at du kan sjekke regnestykket og være uenig i det. Vektene er et forenklet anslag basert på forskningen, ikke en endelig modell.</p>
+  </div>
+
+  <article class="wrap wrap--read doc" style="padding-bottom:var(--bay)">
+
+    <h2 data-en="1. The seven factors and their weights">1. De sju faktorene og vektene</h2>
+    <p data-en="Each factor gets a score from 0 to 100. The total score is the weighted average of the factors that could be calculated. If a factor is missing (for example if you have not added any people), its weight is spread across the others.">Hver faktor får en score fra 0 til 100. Totalscoren er det vektede snittet av faktorene som kunne regnes ut. Mangler en faktor (for eksempel hvis du ikke har lagt inn personer), fordeles vekten på de andre.</p>
+    <div class="table-wrap"><table class="mtable">
+      <thead><tr><th data-en="Factor">Faktor</th><th data-en="Weight">Vekt</th><th data-en="What is measured">Hva som måles</th><th data-en="Main source">Hovedkilde</th></tr></thead>
+      <tbody>
+        <tr><td data-en="Commuting">Pendling</td><td class="n">24 %</td><td data-en="Travel time to work, school and nursery, weighted by days per week">Reisetid til jobb, skole og barnehage, vektet etter dager i uka</td><td>Stutzer &amp; Frey (2008)</td></tr>
+        <tr><td data-en="Friends and family">Venner og familie</td><td class="n">22 %</td><td data-en="Travel time to the people you chose, weighted by how often you meet">Reisetid til personene du har valgt, vektet etter hvor ofte dere ses</td><td>Diener &amp; Seligman (2002)</td></tr>
+        <tr><td data-en="Financial headroom">Økonomisk luft</td><td class="n">15 %</td><td data-en="Price relative to your own budget">Prisen målt mot ditt eget budsjett</td><td>Nakazato mfl. (2011)</td></tr>
+        <tr><td data-en="Neighbourhood">Nabolag</td><td class="n">12 %</td><td data-en="Everyday services and meeting places within walking distance">Hverdagstjenester og møteplasser i gangavstand</td><td>Sandstrom &amp; Dunn (2014)</td></tr>
+        <tr><td data-en="Nature">Natur</td><td class="n">10 %</td><td data-en="Distance to the nearest forest, water or park">Avstand til nærmeste skog, vann eller park</td><td>White mfl. (2019)</td></tr>
+        <tr><td data-en="Leisure">Fritid</td><td class="n">10 %</td><td data-en="Travel time to your own chosen activities">Reisetid til aktivitetene du selv har valgt</td><td>Kahneman mfl. (2004)</td></tr>
+        <tr><td data-en="Sun and light">Sol og lys</td><td class="n">7 %</td><td data-en="Which way the living room faces">Hvilken vei stua vender</td><td>Rosenthal mfl. (1984)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 data-en="2. From travel time to score">2. Fra reisetid til poeng</h2>
+    <p data-en="Travel time becomes a score through a curve. Between the points in the table the score is interpolated linearly. A short trip costs almost nothing, and the score falls fastest between 20 and 45 minutes.">Reisetid gjøres om til poeng med en kurve. Mellom punktene i tabellen regnes poengene ut lineært. En kort tur koster nesten ingenting, og poengene faller raskest mellom 20 og 45 minutter.</p>
+    <div class="table-wrap"><table class="mtable">
+      <thead><tr><th data-en="One-way travel time">Reisetid én vei</th><th data-en="Commuting">Pendling</th><th data-en="Friends and family">Venner og familie</th><th data-en="Leisure">Fritid</th></tr></thead>
+      <tbody>
+        <tr><td>5 min</td><td class="n">100</td><td class="n">100</td><td class="n">100</td></tr>
+        <tr><td>10 min</td><td class="n">100</td><td class="n">100</td><td class="n">90</td></tr>
+        <tr><td>20 min</td><td class="n">85</td><td class="n">82</td><td class="n">65</td></tr>
+        <tr><td>30 min</td><td class="n">65</td><td class="n">62</td><td class="n">40</td></tr>
+        <tr><td>45 min</td><td class="n">40</td><td class="n">35</td><td class="n">15</td></tr>
+        <tr><td>60 min</td><td class="n">20</td><td class="n">15</td><td class="n">0</td></tr>
+        <tr><td>90 min</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li data-en="Commuting: each place you go regularly counts in proportion to the number of days a week you go there.">Pendling: hvert sted du drar jevnlig teller i forhold til hvor mange dager i uka du drar dit.</li>
+      <li data-en="Friends and family: each person counts in proportion to how often you meet (several times a week = 2, weekly = 1, every other week = 0.5, monthly = 0.25, less often = 0.08).">Venner og familie: hver person teller i forhold til hvor ofte dere ses (flere ganger i uka = 2, ukentlig = 1, annenhver uke = 0,5, månedlig = 0,25, sjeldnere = 0,08).</li>
+      <li data-en="Leisure: the average over your activities. Places under 1.5 km away are counted as walking. An activity that is not found within its search radius scores 5.">Fritid: snittet av aktivitetene dine. Steder under 1,5 km unna regnes som gange. En aktivitet som ikke finnes innenfor søkeradiusen, får 5 poeng.</li>
+    </ul>
+
+    <h3 data-en="Nature">Natur</h3>
+    <div class="table-wrap"><table class="mtable">
+      <thead><tr><th data-en="Distance to nearest forest, water or park">Avstand til nærmeste skog, vann eller park</th><th data-en="Score">Poeng</th></tr></thead>
+      <tbody>
+        <tr><td data-en="150 m or less">150 m eller mindre</td><td class="n">100</td></tr>
+        <tr><td>300 m</td><td class="n">92</td></tr>
+        <tr><td>600 m</td><td class="n">75</td></tr>
+        <tr><td>1 km</td><td class="n">55</td></tr>
+        <tr><td>1,5 km</td><td class="n">35</td></tr>
+        <tr><td>2 km</td><td class="n">20</td></tr>
+        <tr><td data-en="Nothing found within 3 km">Ingenting funnet innen 3 km</td><td class="n">8</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 data-en="3. Neighbourhood">3. Nabolag</h2>
+    <p data-en="The neighbourhood score starts at 15 and gains points for the places where everyday encounters happen. The maximum is 100.">Nabolagsscoren starter på 15 og får poeng for stedene der hverdagsmøtene skjer. Maksimum er 100.</p>
+    <div class="table-wrap"><table class="mtable">
+      <thead><tr><th data-en="Nearest …">Nærmeste …</th><th data-en="Points">Poeng</th></tr></thead>
+      <tbody>
+        <tr><td data-en="Grocery shop">Dagligvarebutikk</td><td data-en="under 600 m: 18 · under 1.5 km: 10 · under 3 km: 4">under 600 m: 18 · under 1,5 km: 10 · under 3 km: 4</td></tr>
+        <tr><td data-en="Public transport stop">Kollektivstopp</td><td data-en="under 400 m: 15 · under 1 km: 8">under 400 m: 15 · under 1 km: 8</td></tr>
+        <tr><td data-en="School">Skole</td><td data-en="under 1 km: 12 · under 2.5 km: 6">under 1 km: 12 · under 2,5 km: 6</td></tr>
+        <tr><td data-en="Nursery">Barnehage</td><td data-en="under 800 m: 12 · under 2 km: 6">under 800 m: 12 · under 2 km: 6</td></tr>
+        <tr><td data-en="Playgrounds within 900 m">Lekeplasser innen 900 m</td><td data-en="5 each, up to 3">5 per stk., opptil 3</td></tr>
+        <tr><td data-en="Cafés, restaurants and libraries within 1 km">Kafeer, restauranter og bibliotek innen 1 km</td><td data-en="3 each, up to 4">3 per stk., opptil 4</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 data-en="4. Financial headroom">4. Økonomisk luft</h2>
+    <p data-en="The price is compared with the most you have said you would pay. The app never asks about income or wealth. Without a budget you can rate your own comfort with the price from 1 to 5 instead (1 = 0 points, 5 = 100 points).">Prisen sammenlignes med det meste du har sagt at du vil betale. Appen spør aldri om inntekt eller formue. Uten budsjett kan du i stedet vurdere selv hvor komfortabel du er med prisen, fra 1 til 5 (1 = 0 poeng, 5 = 100 poeng).</p>
+    <div class="table-wrap"><table class="mtable">
+      <thead><tr><th data-en="Price as share of budget">Pris som andel av budsjettet</th><th data-en="Score">Poeng</th></tr></thead>
+      <tbody>
+        <tr><td data-en="75 % or less">75 % eller mindre</td><td class="n">100</td></tr>
+        <tr><td>85 %</td><td class="n">90</td></tr>
+        <tr><td>95 %</td><td class="n">72</td></tr>
+        <tr><td>100 %</td><td class="n">60</td></tr>
+        <tr><td>105 %</td><td class="n">40</td></tr>
+        <tr><td>115 %</td><td class="n">15</td></tr>
+        <tr><td data-en="125 % or more">125 % eller mer</td><td class="n">0</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 data-en="5. Sun and light">5. Sol og lys</h2>
+    <p data-en="You choose which way the living room faces: south 92, west 85, east 70, north 40, not sure 60. The result also shows the hours of daylight at the address in December and June, calculated from its latitude.">Du velger hvilken vei stua vender: sør 92, vest 85, øst 70, nord 40, vet ikke 60. Resultatet viser også antall timer dagslys på adressen i desember og juni, regnet ut fra breddegraden.</p>
+
+    <h2 data-en="6. Caps: a strength cannot hide a weakness">6. Tak: en styrke kan ikke skjule en svakhet</h2>
+    <p data-en="People adapt to a bigger home, but hardly to a long commute or to living far from the people they love. The total score is therefore capped when one of these is clearly weak:">Folk venner seg til en større bolig, men knapt til lang pendling eller til å bo langt fra menneskene de er glade i. Totalscoren får derfor et tak når en av disse er tydelig svak:</p>
+    <ul>
+      <li data-en="Commuting below 30 → the total score is at most 62.">Pendling under 30 → totalscoren blir maks 62.</li>
+      <li data-en="Friends and family below 30 → the total score is at most 62.">Venner og familie under 30 → totalscoren blir maks 62.</li>
+      <li data-en="Financial headroom below 20 → the total score is at most 55.">Økonomisk luft under 20 → totalscoren blir maks 55.</li>
+    </ul>
+    <p data-en="Grades: A from 85, B from 72, C from 58, D from 45, otherwise E.">Karakterer: A fra 85, B fra 72, C fra 58, D fra 45, ellers E.</p>
+
+    <h2 data-en="7. Data sources">7. Datakilder</h2>
+    <ul>
+      <li data-en="Addresses: Kartverket's address register.">Adresser: Kartverkets adresseregister.</li>
+      <li data-en="Public transport: Entur's journey planner, arriving at 08:00 on the next weekday.">Kollektivtrafikk: Enturs reiseplanlegger, med ankomst kl. 08:00 neste hverdag.</li>
+      <li data-en="Car, bicycle and walking: OpenStreetMap routing. Car trips get two extra minutes for parking.">Bil, sykkel og gange: OpenStreetMap-ruting. Bilturer får to ekstra minutter til parkering.</li>
+      <li data-en="Nature, neighbourhood and leisure venues: Geoapify, with OpenStreetMap (Overpass) as a fallback.">Natur, nabolag og fritidstilbud: Geoapify, med OpenStreetMap (Overpass) som reserve.</li>
+      <li data-en="If a route service does not answer, the time is estimated from distance and marked “approx.”.">Svarer ikke en rutetjeneste, anslås tiden ut fra avstand og merkes «ca.».</li>
+    </ul>
+
+    <h2 data-en="8. The research">8. Forskningen</h2>
+    <ul>
+      <li>Diener, E., &amp; Seligman, M. E. P. (2002). Very happy people. <em>Psychological Science, 13</em>(1), 81–84.</li>
+      <li>Dunn, E. W., Wilson, T. D., &amp; Gilbert, D. T. (2003). Location, location, location: The misprediction of satisfaction in housing lotteries. <em>Personality and Social Psychology Bulletin, 29</em>(11), 1421–1432.</li>
+      <li>Kahneman, D., Krueger, A. B., Schkade, D. A., Schwarz, N., &amp; Stone, A. A. (2004). A survey method for characterizing daily life experience: The day reconstruction method. <em>Science, 306</em>(5702), 1776–1780.</li>
+      <li>Nakazato, N., Schimmack, U., &amp; Oishi, S. (2011). Effect of changes in living conditions on well-being. <em>Social Indicators Research, 100</em>(1), 115–135.</li>
+      <li>Rosenthal, N. E. mfl. (1984). Seasonal affective disorder. <em>Archives of General Psychiatry, 41</em>(1), 72–80.</li>
+      <li>Sandstrom, G. M., &amp; Dunn, E. W. (2014). Social interactions and well-being: The surprising power of weak ties. <em>Personality and Social Psychology Bulletin, 40</em>(7), 910–922.</li>
+      <li>Stutzer, A., &amp; Frey, B. S. (2008). Stress that doesn't pay: The commuting paradox. <em>Scandinavian Journal of Economics, 110</em>(2), 339–366.</li>
+      <li>White, M. P. mfl. (2019). Spending at least 120 minutes a week in nature is associated with good health and wellbeing. <em>Scientific Reports, 9</em>, 7730.</li>
+    </ul>
+
+    <h2 data-en="9. Limitations">9. Begrensninger</h2>
+    <ul>
+      <li data-en="The weights and curves are informed judgements based on the research, not estimated from data. They will not suit everyone equally.">Vektene og kurvene er skjønnsmessige anslag basert på forskningen, ikke beregnet fra data. De passer ikke alle like godt.</li>
+      <li data-en="Much of the research is correlational: long commutes and lower well-being go together, but other factors may explain part of the link.">Mye av forskningen viser sammenhenger: lang pendling og lavere trivsel går sammen, men andre forhold kan forklare noe av koblingen.</li>
+      <li data-en="The model does not measure noise, indoor quality, views, school quality or crime, and it does not value the home.">Modellen måler ikke støy, standard inne, utsikt, skolekvalitet eller kriminalitet, og den verdivurderer ikke boligen.</li>
+    </ul>
+
+    <div class="callout callout--info" style="margin-top:2rem">
+      <p data-en-html="Ready to try it? <a href=&quot;./app.html&quot; style=&quot;color:inherit;font-weight:800;text-decoration:underline&quot;>Check an address</a> – no account needed.">Klar til å prøve? <a href="./app.html" style="color:inherit;font-weight:800;text-decoration:underline">Sjekk en adresse</a> – du trenger ikke konto.</p>
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap wrap--wide">
+    <div class="site-foot__bottom" style="border-top:0;padding-top:0">
+      <span data-en="© 2026 Lykkelig Hjem · student project at BI Norwegian Business School">© 2026 Lykkelig Hjem · studentprosjekt ved Handelshøyskolen BI</span>
+      <span data-en="Map data © OpenStreetMap contributors, Kartverket and Entur">Kartdata © OpenStreetMap-bidragsytere, Kartverket og Entur</span>
+    </div>
+  </div>
+</footer>
+<script src="./assets/i18n.js"></script>
+</body>
+</html>
