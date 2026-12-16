@@ -111,6 +111,8 @@
       <div class="err" id="authErr"></div>
       <div class="or" data-en="or">eller</div>
       <button class="btn ghost full" id="guest" type="button" data-en="Try without an account">Prøv uten konto</button>
+      <button class="btn full" id="demo" type="button" style="margin-top:10px;background:var(--ink);box-shadow:none" data-en="See an example in one click">Se et eksempel med ett klikk</button>
+      <p class="small" style="margin-top:8px" data-en="Fills in an invented profile (work at the University of Agder, family in Vågsbygd, a friend at Lund) and checks a flat in central Kristiansand.">Fyller inn en oppdiktet profil (jobb ved UiA, familie i Vågsbygd, en venn på Lund) og sjekker en leilighet i Kristiansand sentrum.</p>
       <p class="small" data-en-html="Without an account everything is stored in this browser only. By creating an account you accept that we store your profile and your homes as described in the <a href=&quot;personvern.html&quot;>privacy notice</a>. You can delete the account whenever you like.">Uten konto lagres alt bare i denne nettleseren. Ved å lage konto godtar du at vi lagrer profilen og boligene dine som beskrevet i <a href="personvern.html">personvernerklæringen</a>. Du kan slette kontoen når som helst.</p>
     </div>
   </section>
@@ -984,6 +986,23 @@ $("sendLink").addEventListener("click", async ()=>{
 });
 $("email").addEventListener("keydown",e=>{ if(e.key==="Enter") $("sendLink").click(); });
 $("guest").addEventListener("click",()=>{ try{sessionStorage.setItem("lh-guest","1")}catch(e){} enter(); });
+/* ================= EKSEMPEL ================= */
+/* En oppdiktet profil, så man kan se et ferdig resultat uten å fylle ut noe. */
+function runDemo(){
+  try{ sessionStorage.setItem("lh-guest","1"); }catch(e){}
+  profile={
+    places:[{type:"jobb",place:{label:"UiA, Universitetsveien 25",sub:"4630 Kristiansand",lat:58.1635,lon:8.0031},mode:"car",days:5}],
+    people:[{name:LH.t("Mamma","Mum"),place:{label:"Vågsbygd",sub:"Kristiansand",lat:58.1169,lon:7.9614},freq:"1"},
+            {name:LH.t("Bestevenn","Best friend"),place:{label:"Lund",sub:"Kristiansand",lat:58.1505,lon:8.0210},freq:"2"}],
+    hobbies:["tur","kafe","padel"], budget:4500000, visitMode:"car"
+  };
+  store.set("lh-profile",profile); renderProfileSum(); renderCompare();
+  const home={label:"Markens gate 10A",sub:"4611 Kristiansand S",lat:58.1446,lon:7.9953};
+  $("homeAddr").value=home.label+", "+home.sub; homePlace=home; $("check").disabled=false;
+  $("price").value=fmt(4200000); $("fees").value=fmt(3500);
+  analyze(home,{price:4200000,fees:3500});
+}
+$("demo").addEventListener("click",runDemo);
 $("menuBtn").addEventListener("click",e=>{ e.stopPropagation(); const o=$("menuList").classList.toggle("open"); $("menuBtn").setAttribute("aria-expanded",o); });
 document.addEventListener("click",()=>{ $("menuList").classList.remove("open"); $("menuBtn").setAttribute("aria-expanded","false"); });
 $("mProfile").addEventListener("click",()=>{ fillProfileForm(); show("sProfile"); });
@@ -1013,7 +1032,8 @@ window.addEventListener("lh:lang",()=>{
     sb.auth.onAuthStateChange((ev,sess)=>{ if(ev==="SIGNED_IN"&&sess?.user&&(!user||user.id!==sess.user.id)){ user=sess.user; enter(); } });
   }
   let wasGuest=false; try{ wasGuest=sessionStorage.getItem("lh-guest")==="1"; }catch(e){}
-  if(user||wasGuest) enter(); else show("sAuth");
+  if(new URLSearchParams(location.search).has("eksempel")) runDemo();
+  else if(user||wasGuest) enter(); else show("sAuth");
 })();
 </script>
 </body>
